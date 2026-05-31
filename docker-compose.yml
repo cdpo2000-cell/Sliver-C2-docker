@@ -1,0 +1,27 @@
+version: '3.8'
+
+services:
+  sliver-server:
+    # 關鍵改變：從讀取 image 改為從本機目錄 build
+    build:
+      context: ./sliver         # 指向您剛剛 git clone 的原始碼目錄
+      dockerfile: Dockerfile    # 使用 BishopFox 官方提供的 Dockerfile 進行編譯
+    container_name: custom_sliver
+    restart: unless-stopped
+    cap_add:
+      - NET_ADMIN
+      - NET_RAW
+    ports:
+      - "31337:31337"
+      - "80:80"
+      - "443:443"
+      - "53:53/udp"
+      - "8888:8888"
+    volumes:
+      - sliver_data:/root/.sliver
+      - sliver_client_data:/root/.sliver-client
+      - ./output:/opt/output
+
+volumes:
+  sliver_data:
+  sliver_client_data:
